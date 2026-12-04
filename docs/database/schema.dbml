@@ -30,7 +30,7 @@ Table clinical_profiles {
 
   user_id integer [not null, unique, ref: - users.id]
 
-  tipo_sanguineo varchar(3)
+  tipo_sanguineo varchar(10)
   alergias text
   medicamentos text
   doencas text

@@ -134,8 +134,8 @@ async function acceptInvitationCoreService({
             }, { transaction });
         }
 
-        invitation.status = 'accepted',
-            invitation.accepted_at = new Date();
+        invitation.status = 'accepted';
+        invitation.accepted_at = new Date();
 
         await invitation.save({ transaction });
 

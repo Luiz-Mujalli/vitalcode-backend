@@ -19,6 +19,11 @@ const acceptInvitationByIdService = require('../../services/invitations/acceptIn
 // Import - Método decline
 const declineInvitationService = require('../../services/invitations/declineInvitationService');
 
+// Import - Método index
+const listCompanyInvitationsService = require(
+    '../../services/invitations/listCompanyInvitationsService'
+);
+
 // ============================================================================================
 
 // Método store
@@ -226,6 +231,35 @@ exports.decline = async (req, res) => {
 
         return res.status(500).json({
             error: 'Erro interno ao recusar convite'
+        });
+    }
+};
+
+// ============================================================================================
+
+// Método index
+exports.index = async (req, res) => {
+
+    try {
+
+        const invitations = await listCompanyInvitationsService(
+            req.company.id
+        );
+
+        return res.status(200).json({
+            message: 'Convites consultados com sucesso',
+            data: invitations
+        });
+
+    } catch (error) {
+
+        console.error(
+            'Erro ao listar convites empresariais:',
+            error.name
+        );
+
+        return res.status(500).json({
+            error: 'Erro interno ao consultar convites'
         });
     }
 };

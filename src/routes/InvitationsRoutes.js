@@ -54,6 +54,13 @@ route.get(
     InvitationsController.myInvitations
 );
 
+route.get(
+    '/companies/:companyId/invitations',
+    authMiddleware,
+    authorizeCompany(['admin']),
+    InvitationsController.index
+);
+
 // =====================================================================================
 
 // Export
