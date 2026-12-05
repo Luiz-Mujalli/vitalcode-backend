@@ -37,6 +37,7 @@ async function authService({ email, password }) {
             id: membership.id,
             company_id: membership.company_id,
             company_name: membership.company.nome,
+            cargo: membership.cargo,
             role: membership.role
         }))
     };

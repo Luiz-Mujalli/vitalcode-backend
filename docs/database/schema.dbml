@@ -18,7 +18,6 @@ Table users {
   data_nascimento date
   email varchar(255) [not null, unique]
   password_hash varchar(255) [not null]
-  foto_key varchar(255)
   status varchar(20) [not null, default: 'pending']
 
   created_at datetime [not null]

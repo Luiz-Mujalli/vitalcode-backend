@@ -34,11 +34,6 @@ class User extends Model {
                     allowNull: false
                 },
 
-                foto_key: {
-                    type: DataTypes.STRING(255),
-                    allowNull: true
-                },
-
                 status: {
                     type: DataTypes.STRING(20),
                     allowNull: false,
