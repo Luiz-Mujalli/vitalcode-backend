@@ -170,6 +170,22 @@ Este documento consolida as decisões que orientam a evolução do backend da Vi
 
 **Consequências:** reduz classes específicas de abuso e exposição. CORS não substitui autorização; cabeçalhos não garantem confidencialidade. Contadores em memória são adequados ao ambiente local, mas exigem revisão de proxy, distribuição e disponibilidade no deploy.
 
+## ADR-021 — Identificação emergencial sem fotografia
+
+**Contexto:** a finalidade do crachá é facilitar a identificação e a consulta emergencial, sem exigir armazenamento de imagens pessoais.
+
+**Decisão:** retirar `foto_key` de `users` por migration e manter a identificação textual com nome, papel, cargo do vínculo, empresa e QR Code. Não implementar upload de fotos no MVP.
+
+**Consequências:** simplifica a persistência, reduz dados pessoais tratados e elimina a necessidade de infraestrutura de imagens neste escopo. O crachá não constitui comprovação visual de identidade. A remoção não altera a titularidade clínica nem a associação da credencial ao vínculo.
+
+## ADR-022 — Capacidade do campo de tipo sanguíneo
+
+**Contexto:** o valor aceito `Não sei` excede a capacidade original de três caracteres.
+
+**Decisão:** ampliar `clinical_profiles.tipo_sanguineo` para `varchar(10)` por migration, alinhando model e esquema à validação existente.
+
+**Consequências:** permite registrar desconhecimento explicitamente, sem alterar a regra de completude. A reversão exige verificar a compatibilidade dos valores persistidos com o tamanho anterior.
+
 ## Governança e evolução
 
 Novas decisões devem receber identificadores próprios. Quando uma decisão for substituída, seu histórico e a referência à sucessora devem ser preservados. Alterações em invariantes de negócio devem ser acompanhadas de revisão das migrations, contratos HTTP e testes pertinentes.

@@ -17,7 +17,7 @@ A solução centraliza o gerenciamento de vínculos profissionais, fichas clíni
 
 O backend foi desenvolvido com arquitetura multiempresa, controle de acesso baseado em papéis e vínculos, separação de responsabilidades e mecanismos de consistência transacional. A gestão administrativa é dissociada do conteúdo clínico, preservando a autonomia do usuário sobre sua ficha individual.
 
-**Status:** funcionalidades centrais do backend do MVP implementadas e validadas em ambiente local. Frontend e integração em evolução.
+**Status:** funcionalidades centrais do backend do MVP implementadas e validadas em ambiente local. Frontend integrado aos fluxos centrais, incluindo emissão de crachá e consulta pública emergencial. Homologação geral e deploy permanecem pendentes.
 
 ## Funcionalidades
 
@@ -88,7 +88,7 @@ Cada vínculo pode possuir até duas credenciais ativas, permitindo a utilizaç�
 
 O QR Code contém uma URL com o token original, disponibilizada na emissão. Durante a consulta, a API calcula o hash do token recebido e localiza a credencial correspondente. O token original não pode ser recuperado pela listagem de credenciais.
 
-Credenciais revogadas não são reativadas. A substituição de um crachá exige uma nova emissão.
+Credenciais revogadas não são reativadas. A substituição de um crachá exige uma nova emissão. O crachá é apresentado pelo frontend com nome, papel, cargo do vínculo, empresa e QR Code, sem fotografia. A coluna `users.foto_key` foi removida por migration; o cargo pertence ao vínculo empresarial, não à ficha clínica.
 
 ### Consistência transacional e concorrência
 
@@ -143,7 +143,7 @@ A ficha permite preenchimento progressivo. A emissão e a consulta emergencial d
 | GET    | `/companies/:companyId/credentials`                           | Listar credenciais próprias               |
 | GET    | `/emergency/:token`                                           | Consultar informações emergenciais        |
 
-Os contratos de cadastro por convite e revogação individual também estão definidos nos arquivos de rotas em `src/routes/`.
+Os contratos de cadastro por convite e revogação individual também estão definidos nos arquivos de rotas em `src/routes/`. A listagem administrativa de convites integra o fluxo de gestão empresarial. A consulta pública retorna os grupos `employee`, `company`, `clinical_profile` e `emergency_contact` em `data`, sem exigir JWT. Tokens inválidos ou credenciais revogadas retornam HTTP 404 com mensagem genérica.
 
 Exemplo de pesquisa: `GET /companies/5/employees?search=João`.
 
@@ -268,14 +268,16 @@ No cenário concorrente de emissão e desligamento, a execução registrada reto
 
 A estratégia de validação será ampliada com uma suíte automatizada de testes e integração contínua. Os testes locais não equivalem a uma auditoria de segurança.
 
+A integração local com o frontend foi validada funcionalmente, incluindo emissão, download, prévia de impressão, revogação e consulta pública. A impressão física e a leitura do crachá impresso permanecem pendentes.
+
 ## Roadmap
 
-- Frontend React e integração com a API.
+- Homologação geral da integração React/API e teste físico do crachá.
 - Deploy com HTTPS e configuração de infraestrutura.
 - Testes automatizados e integração contínua.
 - Gestão de administradores e proteção do último responsável ativo.
 - Entrega de convites por e-mail e verificação de propriedade do endereço.
-- Upload de fotos e evolução dos controles de segurança, privacidade e observabilidade.
+- Evolução dos controles de segurança, privacidade e observabilidade.
 
 ## Documentação técnica
 

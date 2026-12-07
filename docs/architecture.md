@@ -204,11 +204,13 @@ sequenceDiagram
     A-->>U: Metadados, URL e QR Code
 ```
 
-Cada vínculo admite até duas credenciais ativas, destinadas ao uso principal e reserva. Ambas possuem tokens independentes. O token original integra a URL e não é persistido; somente seu hash é armazenado. A listagem retorna metadados, sem recuperar o QR Code original. Uma credencial perdida pode ser revogada e substituída, respeitando o limite.
+Cada vínculo admite até duas credenciais ativas, destinadas ao uso principal e reserva. Ambas possuem tokens independentes. O token original integra a URL e não é persistido; somente seu hash é armazenado. A listagem retorna metadados, sem recuperar o QR Code original. Uma credencial perdida pode ser revogada e substituída, respeitando o limite. O frontend permite baixar e imprimir o crachá na emissão. A identificação não utiliza fotografia: `users.foto_key` foi removida por migration, e o cargo é obtido do vínculo empresarial.
 
 ### 7.5. Consulta emergencial
 
 A rota pública recebe o token, valida seu formato, calcula o SHA-256 e busca a credencial correspondente. O acesso depende dos estados da credencial, conta, empresa, vínculo e completude da ficha. A resposta utiliza um conjunto explícito de informações essenciais e registra auditoria de acesso.
+
+A resposta de sucesso agrupa `employee` (nome, sobrenome, data de nascimento e cargo), `company` (nome), `clinical_profile` (tipo sanguíneo, alergias, medicamentos, doenças e cirurgias) e `emergency_contact` (nome e telefone). O cargo corresponde ao vínculo associado à credencial. O frontend consome `GET /emergency/:token` sem JWT, apresenta os dados diretamente e trata HTTP 404 sem distinguir token inválido de credencial revogada. As informações clínicas são autodeclaradas.
 
 A posse do token é a condição de acesso, não uma comprovação de identidade ou de emergência. O QR Code não contém diretamente o conteúdo clínico. Uma cópia válida do código pode ser utilizada por terceiros enquanto permanecer ativa.
 
@@ -248,6 +250,8 @@ Os eventos de auditoria podem identificar empresa, autor, alvo, ação, recurso 
 
 Os fluxos centrais foram validados localmente com Postman, consultas ao MariaDB e scripts Node.js. O teste concorrente de emissão e desligamento apresentou HTTP 403 e 200, respectivamente. A verificação final do estado persistido deve confirmar vínculo inativo e ausência de credenciais ativas. Testes pontuais não substituem cobertura automatizada abrangente.
 
-O roadmap técnico inclui integração React, deploy com HTTPS e configuração de proxy, armazenamento compartilhado para rate limiting quando necessário, gestão de administradores, entrega e verificação de e-mail, upload de fotos, testes automatizados e observabilidade estruturada.
+A integração React dos fluxos centrais está implementada e foi validada localmente. A homologação geral e a impressão física do crachá permanecem pendentes.
+
+O roadmap técnico inclui deploy com HTTPS e configuração de proxy, armazenamento compartilhado para rate limiting quando necessário, gestão de administradores, entrega e verificação de e-mail, testes automatizados e observabilidade estruturada.
 
 Antes de tratar dados clínicos reais, são necessárias avaliações de segurança, privacidade, disponibilidade e LGPD, incluindo proteção de URLs em logs de infraestrutura, retenção de auditoria, gestão de segredos e controles operacionais. A plataforma não deve ser utilizada como dependência de atendimento emergencial sem essas validações.
