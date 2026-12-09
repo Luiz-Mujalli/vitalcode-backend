@@ -20,7 +20,7 @@ flowchart LR
     API --> DB[(MariaDB)]
 ```
 
-O cliente web representa a fronteira de integração com o frontend React, cuja implementação constitui a próxima etapa do produto. A API concentra as regras de negócio e não depende da interface para aplicar autorização.
+O cliente web representa a fronteira de integração com o frontend React, integrado aos fluxos centrais da API. A API concentra as regras de negócio e não depende da interface para aplicar autorização.
 
 ## 2. Stack tecnológica
 
@@ -244,14 +244,12 @@ O limite de credenciais é uma regra transacional da aplicação, não uma restr
 | `X-Robots-Tag` e `Referrer-Policy` | Redução de indexação e propagação de referências na consulta emergencial |
 | Auditoria | Emissão, revogação, desligamento e consulta emergencial |
 
-Os eventos de auditoria podem identificar empresa, autor, alvo, ação, recurso e metadados operacionais. A consulta pública não autentica o autor. Senhas, tokens originais e conteúdo clínico não devem integrar logs. A desativação do logging SQL e a sanitização dos erros são verificações de encerramento; não se presume que já tenham sido concluídas.
+Os eventos de auditoria podem identificar empresa, autor, alvo, ação, recurso e metadados operacionais. A consulta pública não autentica o autor. Senhas, tokens originais e conteúdo clínico não devem integrar logs. A configuração de hospedagem deve evitar logging SQL sensível e exposição de detalhes internos em erros.
 
-## 10. Validação e evolução operacional
+## 10. Validação operacional
 
 Os fluxos centrais foram validados localmente com Postman, consultas ao MariaDB e scripts Node.js. O teste concorrente de emissão e desligamento apresentou HTTP 403 e 200, respectivamente. A verificação final do estado persistido deve confirmar vínculo inativo e ausência de credenciais ativas. Testes pontuais não substituem cobertura automatizada abrangente.
 
-A integração React dos fluxos centrais está implementada e foi validada localmente. A homologação geral e a impressão física do crachá permanecem pendentes.
-
-O roadmap técnico inclui deploy com HTTPS e configuração de proxy, armazenamento compartilhado para rate limiting quando necessário, gestão de administradores, entrega e verificação de e-mail, testes automatizados e observabilidade estruturada.
+A integração React dos fluxos centrais está implementada e foi validada localmente.
 
 Antes de tratar dados clínicos reais, são necessárias avaliações de segurança, privacidade, disponibilidade e LGPD, incluindo proteção de URLs em logs de infraestrutura, retenção de auditoria, gestão de segredos e controles operacionais. A plataforma não deve ser utilizada como dependência de atendimento emergencial sem essas validações.

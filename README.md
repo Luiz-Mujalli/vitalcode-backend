@@ -17,7 +17,7 @@ A solução centraliza o gerenciamento de vínculos profissionais, fichas clíni
 
 O backend foi desenvolvido com arquitetura multiempresa, controle de acesso baseado em papéis e vínculos, separação de responsabilidades e mecanismos de consistência transacional. A gestão administrativa é dissociada do conteúdo clínico, preservando a autonomia do usuário sobre sua ficha individual.
 
-**Status:** funcionalidades centrais do backend do MVP implementadas e validadas em ambiente local. Frontend integrado aos fluxos centrais, incluindo emissão de crachá e consulta pública emergencial. Homologação geral e deploy permanecem pendentes.
+**Status:** projeto de portfólio concluído no escopo de desenvolvimento, com fluxos centrais integrados e validados funcionalmente em ambiente local. Destinado à demonstração com dados fictícios.
 
 ## Funcionalidades
 
@@ -116,8 +116,6 @@ A ficha permite preenchimento progressivo. A emissão e a consulta emergencial d
 | Postman, DBeaver e dbdiagram.io | Validação e modelagem |
 
 ## Endpoints
-
-
 
 | Método | Endpoint                                                      | Descrição                                 |
 | ------ | ------------------------------------------------------------- | ----------------------------------------- |
@@ -266,18 +264,7 @@ A validação funcional utiliza Postman, consultas ao MariaDB e scripts Node.js 
 
 No cenário concorrente de emissão e desligamento, a execução registrada retornou `403` para emissão e `200` para desligamento. A verificação do estado persistido complementa esse teste HTTP.
 
-A estratégia de validação será ampliada com uma suíte automatizada de testes e integração contínua. Os testes locais não equivalem a uma auditoria de segurança.
-
-A integração local com o frontend foi validada funcionalmente, incluindo emissão, download, prévia de impressão, revogação e consulta pública. A impressão física e a leitura do crachá impresso permanecem pendentes.
-
-## Roadmap
-
-- Homologação geral da integração React/API e teste físico do crachá.
-- Deploy com HTTPS e configuração de infraestrutura.
-- Testes automatizados e integração contínua.
-- Gestão de administradores e proteção do último responsável ativo.
-- Entrega de convites por e-mail e verificação de propriedade do endereço.
-- Evolução dos controles de segurança, privacidade e observabilidade.
+A integração local com o frontend foi validada funcionalmente, incluindo emissão, download, prévia de impressão, revogação e consulta pública.
 
 ## Documentação técnica
 
