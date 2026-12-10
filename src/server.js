@@ -26,7 +26,7 @@ async function startServer() {
 
         app.listen(PORT, '0.0.0.0', () => {
             console.log('Servidor Rodando.');
-            console.log(`http://localhost:${PORT}`);
+            console.log(`Servidor escutando na porta ${PORT}.`);
         });
     } catch (e) {
         console.error('Erro ao iniciar a aplicação: ', e.name);
