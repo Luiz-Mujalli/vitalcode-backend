@@ -24,7 +24,7 @@ async function startServer() {
 
         console.log('Servidor conectado ao banco de dados com sucesso.');
 
-        app.listen(PORT, () => {
+        app.listen(PORT, '0.0.0.0', () => {
             console.log('Servidor Rodando.');
             console.log(`http://localhost:${PORT}`);
         });
